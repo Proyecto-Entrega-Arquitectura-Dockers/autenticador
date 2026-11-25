@@ -18,8 +18,25 @@ public class DatosIniciales {
             crear(repo, "1020304050", "cliente123", "Luis Gómez", "CLIENTE", correo("CORREO_LUIS", "luis@correo.com"), "3004445566", "Cll 80 # 15-20, Bogotá");
             crear(repo, "1000000001", "cliente123", "Cliente OFAC Rechazado", "CLIENTE", correo("CORREO_RECHAZADO", "rechazado@correo.com"), "3007778899", "Cll 1 # 1-1, Bogotá");
             crear(repo, "9000000001", "cliente123", "Cliente OFAC En Proceso", "CLIENTE", correo("CORREO_ENPROCESO", "enproceso@correo.com"), "3001230000", "Cll 2 # 2-2, Bogotá");
+            extras(repo);
             crear(repo, "1111111111", "admin123", "Administrador SSO", "ADMIN", correo("CORREO_ADMIN", "admin@sso.com"), "3000000000", "Sede SSO");
         };
+    }
+
+    /**
+     * Clientes adicionales con correo real. Formato de USUARIOS_EXTRA (separados por ';'):
+     * cedula|nombre|correo|celular   Ej: 1030405060|Marta Ruiz|marta@gmail.com|3001234567
+     * Contraseña inicial: cliente123.
+     */
+    private void extras(RepoCredenciales repo) {
+        String v = System.getenv("USUARIOS_EXTRA");
+        if (v == null || v.isBlank()) return;
+        for (String u : v.split(";")) {
+            String[] f = u.trim().split("\\|");
+            if (f.length < 3) continue;
+            crear(repo, f[0].trim(), "cliente123", f[1].trim(), "CLIENTE", f[2].trim(),
+                    f.length > 3 ? f[3].trim() : "3000000000", "Bogotá");
+        }
     }
 
     private void crear(RepoCredenciales repo, String cedula, String pass, String nombre, String rol,
