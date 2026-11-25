@@ -28,6 +28,7 @@ public class Credencial {
     public String getNombre() { return nombre; }
     public String getRol() { return rol; }
     public String getCorreo() { return correo; }
+    public void setCorreo(String correo) { this.correo = correo; }
     public String getCelular() { return celular; }
     public String getDireccion() { return direccion; }
 }
